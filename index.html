@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+<meta charset="UTF-8">
+<title>Igreja O Brasil Para Cristo - Salinas MG</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: #f4f6f8;
+}
+
+/* BANNER */
+.banner {
+  background: url('SUA_IMAGEM_AQUI.jpg') no-repeat center/cover;
+  color: white;
+  padding: 80px 20px;
+  text-align: center;
+}
+
+.banner h1 {
+  font-size: 48px;
+  margin: 0;
+}
+
+.banner h2 {
+  font-size: 24px;
+  margin-top: 10px;
+  font-weight: normal;
+}
+
+/* MENU */
+nav {
+  background: #16324f;
+  padding: 12px;
+  text-align: center;
+}
+
+nav a {
+  color: white;
+  margin: 0 15px;
+  text-decoration: none;
+  font-weight: bold;
+}
+
+section {
+  padding: 25px;
+  max-width: 1000px;
+  margin: auto;
+}
+
+.card {
+  background: white;
+  padding: 20px;
+  border-radius: 12px;
+  margin-top: 20px;
+}
+
+/* CARROSSEL */
+.carousel {
+  position: relative;
+  overflow: hidden;
+  height: 200px;
+}
+
+.carousel-item {
+  display: none;
+  position: absolute;
+  width: 100%;
+}
+
+.carousel-item.active {
+  display: block;
+}
+
+footer {
+  background: #1e3a5f;
+  color: white;
+  text-align: center;
+  padding: 15px;
+}
+</style>
+</head>
+
+<body>
+
+<!-- BANNER -->
+<div class="banner">
+  <h1>BRASIL PARA CRISTO</h1>
+  <h2>Salinas - MG</h2>
+</div>
+
+<!-- MENU -->
+<nav>
+  <a href="#">Início</a>
+  <a href="#cultos">Cultos</a>
+  <a href="#radio">Rádio</a>
+  <a href="#noticias">Notícias</a>
+</nav>
+
+<!-- CULTOS -->
+<section id="cultos">
+  <div class="card">
+    <h2>📅 Horários dos Cultos</h2>
+    <p>Quarta-feira - 19:30</p>
+    <p>Sexta-feira - 19:30</p>
+    <p>Domingo - 09:00 (Estudo Bíblico)</p>
+    <p>Domingo - 19:00 (Culto de Adoração)</p>
+  </div>
+</section>
+
+<!-- RÁDIO -->
+<section id="radio">
+  <div class="card">
+    <h2>📻 Rádio Web</h2>
+    <iframe src="https://player.painelcast.com/one-page/6678" width="100%" height="120"></iframe>
+  </div>
+</section>
+
+<!-- NOTÍCIAS -->
+<section id="noticias">
+  <div class="card">
+    <h2>📰 Notícias Evangélicas</h2>
+
+    <div class="carousel">
+      <div class="carousel-item active">Carregando notícias...</div>
+    </div>
+
+  </div>
+</section>
+
+<footer>
+  <p>📍 Av. Antônio Carlos, 1081 - Salinas MG</p>
+  <p>📱 WhatsApp: (38) 93300-8043</p>
+</footer>
+
+<script>
+// CARROSSEL AUTOMÁTICO (simulado)
+let index = 0;
+
+function carregarNoticias() {
+  const noticias = [
+    "Avivamento cresce em várias regiões do Brasil",
+    "Evento gospel reúne milhares de pessoas",
+    "Nova geração se aproxima das igrejas",
+    "Louvor e adoração ganham destaque nas rádios"
+  ];
+
+  const container = document.querySelector(".carousel");
+  container.innerHTML = "";
+
+  noticias.forEach((n, i) => {
+    const div = document.createElement("div");
+    div.classList.add("carousel-item");
+    if (i === 0) div.classList.add("active");
+    div.innerText = n;
+    container.appendChild(div);
+  });
+}
+
+function rodarCarousel() {
+  const items = document.querySelectorAll(".carousel-item");
+  items[index].classList.remove("active");
+  index = (index + 1) % items.length;
+  items[index].classList.add("active");
+}
+
+carregarNoticias();
+setInterval(rodarCarousel, 4000);
+</script>
+
+</body>
+</html>
