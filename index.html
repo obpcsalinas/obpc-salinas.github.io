@@ -2,173 +2,143 @@
 <html lang="pt-br">
 <head>
 <meta charset="UTF-8">
-<title>Igreja O Brasil Para Cristo - Salinas MG</title>
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>O Brasil Para Cristo - Salinas MG</title>
 
 <style>
 body {
-  margin: 0;
-  font-family: Arial, sans-serif;
-  background: #f4f6f8;
+    margin:0;
+    font-family: Arial;
+    color:white;
 }
 
-/* BANNER */
+/* FUNDO */
 .banner {
-  background: url('SUA_IMAGEM_AQUI.jpg') no-repeat center/cover;
-  color: white;
-  padding: 80px 20px;
-  text-align: center;
+    background: url('banner.jpg') no-repeat center center/cover;
+    min-height:100vh;
 }
 
-.banner h1 {
-  font-size: 48px;
-  margin: 0;
+/* PLAYER */
+.player {
+    position: sticky;
+    top:0;
+    background:black;
+    z-index:999;
 }
 
-.banner h2 {
-  font-size: 24px;
-  margin-top: 10px;
-  font-weight: normal;
+/* TITULO */
+.titulo {
+    text-align:center;
+    padding:30px;
 }
 
-/* MENU */
-nav {
-  background: #16324f;
-  padding: 12px;
-  text-align: center;
+/* BOX */
+.box {
+    background: rgba(0,0,0,0.7);
+    margin:20px;
+    padding:20px;
+    border-radius:10px;
 }
 
-nav a {
-  color: white;
-  margin: 0 15px;
-  text-decoration: none;
-  font-weight: bold;
+/* NOTICIAS */
+.noticia {
+    margin-bottom:10px;
+}
+.noticia a {
+    color:#FFD700;
+    text-decoration:none;
+    font-weight:bold;
 }
 
-section {
-  padding: 25px;
-  max-width: 1000px;
-  margin: auto;
-}
-
-.card {
-  background: white;
-  padding: 20px;
-  border-radius: 12px;
-  margin-top: 20px;
-}
-
-/* CARROSSEL */
-.carousel {
-  position: relative;
-  overflow: hidden;
-  height: 200px;
-}
-
-.carousel-item {
-  display: none;
-  position: absolute;
-  width: 100%;
-}
-
-.carousel-item.active {
-  display: block;
-}
-
-footer {
-  background: #1e3a5f;
-  color: white;
-  text-align: center;
-  padding: 15px;
+/* WHATS */
+.whatsapp {
+    position:fixed;
+    bottom:20px;
+    right:20px;
+    background:#25D366;
+    padding:15px;
+    border-radius:50%;
+    color:white;
+    text-decoration:none;
+    font-size:20px;
 }
 </style>
 </head>
 
 <body>
 
-<!-- BANNER -->
-<div class="banner">
-  <h1>BRASIL PARA CRISTO</h1>
-  <h2>Salinas - MG</h2>
+<!-- PLAYER -->
+<div class="player">
+<iframe src="https://player.painelcast.com/player-box/6678/red"
+frameborder="0" width="100%" height="100"></iframe>
+<div style="text-align:center;color:red;">🔴 AO VIVO</div>
 </div>
 
-<!-- MENU -->
-<nav>
-  <a href="#">Início</a>
-  <a href="#cultos">Cultos</a>
-  <a href="#radio">Rádio</a>
-  <a href="#noticias">Notícias</a>
-</nav>
+<div class="banner">
+
+<div class="titulo">
+<h1>O BRASIL PARA CRISTO</h1>
+<p>Salinas - MG</p>
+</div>
 
 <!-- CULTOS -->
-<section id="cultos">
-  <div class="card">
-    <h2>📅 Horários dos Cultos</h2>
-    <p>Quarta-feira - 19:30</p>
-    <p>Sexta-feira - 19:30</p>
-    <p>Domingo - 09:00 (Estudo Bíblico)</p>
-    <p>Domingo - 19:00 (Culto de Adoração)</p>
-  </div>
-</section>
+<div class="box">
+<h2>⛪ Horários de Culto</h2>
+<p>Quarta e Sexta: 19:30</p>
+<p>Domingo Estudo: 09:00</p>
+<p>Domingo Culto: 19:00</p>
+</div>
 
-<!-- RÁDIO -->
-<section id="radio">
-  <div class="card">
-    <h2>📻 Rádio Web</h2>
-    <iframe src="https://player.painelcast.com/one-page/6678" width="100%" height="120"></iframe>
-  </div>
-</section>
+<!-- VERSICULO -->
+<div class="box">
+<h2>📖 Versículo do Dia</h2>
+<p id="versiculo">Carregando...</p>
+</div>
 
-<!-- NOTÍCIAS -->
-<section id="noticias">
-  <div class="card">
-    <h2>📰 Notícias Evangélicas</h2>
+<!-- NOTICIAS -->
+<div class="box">
+<h2>📰 Notícias Evangélicas</h2>
+<div id="noticias">Carregando...</div>
+</div>
 
-    <div class="carousel">
-      <div class="carousel-item active">Carregando notícias...</div>
-    </div>
+</div>
 
-  </div>
-</section>
-
-<footer>
-  <p>📍 Av. Antônio Carlos, 1081 - Salinas MG</p>
-  <p>📱 WhatsApp: (38) 93300-8043</p>
+<footer style="background:black;text-align:center;padding:10px;">
+📍 Av. Antônio Carlos, 1081 - Salinas MG
 </footer>
 
+<!-- WHATS -->
+<a class="whatsapp" href="https://wa.me/5538933008043">💬</a>
+
 <script>
-// CARROSSEL AUTOMÁTICO (simulado)
-let index = 0;
 
-function carregarNoticias() {
-  const noticias = [
-    "Avivamento cresce em várias regiões do Brasil",
-    "Evento gospel reúne milhares de pessoas",
-    "Nova geração se aproxima das igrejas",
-    "Louvor e adoração ganham destaque nas rádios"
-  ];
+/* VERSICULO AUTOMATICO */
+fetch("https://www.abibliadigital.com.br/api/verses/nvi/random")
+.then(r=>r.json())
+.then(d=>{
+document.getElementById("versiculo").innerText =
+d.text + " ("+d.book.name+" "+d.chapter+":"+d.number+")";
+})
+.catch(()=>{
+document.getElementById("versiculo").innerText="Erro ao carregar versículo";
+});
 
-  const container = document.querySelector(".carousel");
-  container.innerHTML = "";
+/* NOTICIAS AUTOMATICAS (GOSPEL PRIME) */
+fetch("https://api.rss2json.com/v1/api.json?rss_url=https://www.gospelprime.com.br/feed/")
+.then(r=>r.json())
+.then(d=>{
+let html="";
+d.items.slice(0,6).forEach(n=>{
+html+=`<div class="noticia">
+<a href="${n.link}" target="_blank">${n.title}</a>
+</div>`;
+});
+document.getElementById("noticias").innerHTML=html;
+})
+.catch(()=>{
+document.getElementById("noticias").innerText="Erro ao carregar notícias";
+});
 
-  noticias.forEach((n, i) => {
-    const div = document.createElement("div");
-    div.classList.add("carousel-item");
-    if (i === 0) div.classList.add("active");
-    div.innerText = n;
-    container.appendChild(div);
-  });
-}
-
-function rodarCarousel() {
-  const items = document.querySelectorAll(".carousel-item");
-  items[index].classList.remove("active");
-  index = (index + 1) % items.length;
-  items[index].classList.add("active");
-}
-
-carregarNoticias();
-setInterval(rodarCarousel, 4000);
 </script>
 
 </body>
