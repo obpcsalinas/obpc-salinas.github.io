@@ -12,13 +12,11 @@ body {
     color:white;
 }
 
-/* FUNDO */
 .banner {
     background: url('banner.jpg') no-repeat center center/cover;
     min-height:100vh;
 }
 
-/* PLAYER */
 .player {
     position: sticky;
     top:0;
@@ -26,13 +24,11 @@ body {
     z-index:999;
 }
 
-/* TITULO */
 .titulo {
     text-align:center;
     padding:30px;
 }
 
-/* BOX */
 .box {
     background: rgba(0,0,0,0.7);
     margin:20px;
@@ -40,7 +36,6 @@ body {
     border-radius:10px;
 }
 
-/* NOTICIAS */
 .noticia {
     margin-bottom:10px;
 }
@@ -50,7 +45,6 @@ body {
     font-weight:bold;
 }
 
-/* WHATS */
 .whatsapp {
     position:fixed;
     bottom:20px;
@@ -81,7 +75,6 @@ frameborder="0" width="100%" height="100"></iframe>
 <p>Salinas - MG</p>
 </div>
 
-<!-- CULTOS -->
 <div class="box">
 <h2>⛪ Horários de Culto</h2>
 <p>Quarta e Sexta: 19:30</p>
@@ -89,13 +82,11 @@ frameborder="0" width="100%" height="100"></iframe>
 <p>Domingo Culto: 19:00</p>
 </div>
 
-<!-- VERSICULO -->
 <div class="box">
 <h2>📖 Versículo do Dia</h2>
 <p id="versiculo">Carregando...</p>
 </div>
 
-<!-- NOTICIAS -->
 <div class="box">
 <h2>📰 Notícias Evangélicas</h2>
 <div id="noticias">Carregando...</div>
@@ -107,12 +98,11 @@ frameborder="0" width="100%" height="100"></iframe>
 📍 Av. Antônio Carlos, 1081 - Salinas MG
 </footer>
 
-<!-- WHATS -->
 <a class="whatsapp" href="https://wa.me/5538933008043">💬</a>
 
 <script>
 
-/* VERSICULO AUTOMATICO */
+/* VERSÍCULO */
 fetch("https://www.abibliadigital.com.br/api/verses/nvi/random")
 .then(r=>r.json())
 .then(d=>{
@@ -123,7 +113,7 @@ d.text + " ("+d.book.name+" "+d.chapter+":"+d.number+")";
 document.getElementById("versiculo").innerText="Erro ao carregar versículo";
 });
 
-/* NOTICIAS AUTOMATICAS (GOSPEL PRIME) */
+/* NOTÍCIAS GOSPEL PRIME */
 fetch("https://api.rss2json.com/v1/api.json?rss_url=https://www.gospelprime.com.br/feed/")
 .then(r=>r.json())
 .then(d=>{
